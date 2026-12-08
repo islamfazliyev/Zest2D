@@ -55,15 +55,23 @@ proc initZest2D*(
   draw: proc(),               # Draw callback
   drawUi: proc() = nil,               # Draw ui callback
   backgroundClear: types.Color = White,
+  cursorHidden: bool = false,
+  cursorDisabled: bool = false
 ) =
     initWindow(screenWidth, screenHeight, name)
     initAudioDevice()
     setTargetFPS(60)
+
+
     let baseOffset = types.Vector2(x: screenWidth.float32 / 2.0, y: screenHeight.float32 / 2.0)
     mainCamera.offset = baseOffset
     
     while not windowShouldClose():
         let dt = getFrameTime()
+        if cursorHidden:
+            hideCursor()
+        else: 
+            showCursor()
 
         if not update.isNil:
             update(dt)
