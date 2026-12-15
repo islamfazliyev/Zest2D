@@ -10,12 +10,18 @@ import ../Zest2D/audio
 import ../Zest2D/collision
 import ../Zest2D/textures
 import ../Zest2D/animation
+import ../Zest2D/LDtk/drawingLevel
+import ../Zest2D/LDtk/importer
+import std/json
+import std/os
 
 var playerPos = types.Vector2(x: 0.0, y: 0.0)
 var playerSpeed: float32 = 180.0
 var facingLeft = false
 var isLoaded = false
 var walkAnim: SpriteAnimation
+var lvlPath = parseJson(readFile(getAppDir() / "test.ldtk"))
+var levelD: seq[Level]
 
 proc initPlayer() =
   let playerSheet = loadTexture("src/examples/test.png")
@@ -59,6 +65,8 @@ proc Update(dt: float32) =
 proc Draw() =
   if isLoaded:
     walkAnim.draw(playerPos, scale = 2.0, flipX = facingLeft)
+  drawLevel(lvlPath, levelD)
+  
 
 initCamera2D(zoom = 2.0)
 initZest2D(800, 600, "Zest2D Animation & World Mouse Test", Update, Draw, nil, Black)

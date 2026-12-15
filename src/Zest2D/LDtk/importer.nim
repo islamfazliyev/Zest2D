@@ -1,8 +1,9 @@
 import std/json
-import std/os
 
 type
     Level* = object
+        texturePath*: string
+        gridSize*: int
         x*: int
         y*: int
         srcx*: int
@@ -18,6 +19,9 @@ proc importldtk*(path: JsonNode, levelData: var seq[Level]): seq[Level] =
                 let src = tile["src"]
                 let srcx = src[0].getInt()
                 let srcy = src[1].getInt()
-                levelData.add(Level(x: x, y: y, srcx: srcx, srcy: srcy))
-                return levelData
+                let txtpath = layer["__tilesetRelPath"].getStr()
+                let gSize = layer["__gridSize"].getInt()
+                levelData.add(Level(texturePath: txtpath, gridSize: gSize, x: x, y: y, srcx: srcx, srcy: srcy))
+    
+    return levelData
                 
